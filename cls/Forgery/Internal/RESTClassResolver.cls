@@ -18,7 +18,8 @@ Method %OnNew(webApplication As %String, cache As %DynamicObject = {{}}) As %Sta
 Method Resolve(url As %String, Output info As %DynamicObject = "") As %Status
 {
   if ..WebApplicationInfoCache.%Size() '= 0 {
-    return ..WebApplicationInfoCache
+    set info = ..WebApplicationInfoCache
+    return $$$OK
   }
 
   new $namespace
